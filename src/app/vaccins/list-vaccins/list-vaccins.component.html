@@ -1,0 +1,123 @@
+<div class="list-page">
+
+  <!-- Header bar -->
+  <div class="page-header">
+    <div class="header-left">
+      <h2>📋 Carnet de vaccination</h2>
+      <span class="record-count">{{ filteredVaccins().length }} enregistrement(s)</span>
+    </div>
+    <div class="header-actions">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Rechercher…</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [value]="searchTerm()"
+               (input)="searchTerm.set($any($event.target).value)"
+               id="search-input" placeholder="Animal, vaccin, vétérinaire"/>
+      </mat-form-field>
+      <a mat-raised-button color="primary" routerLink="/vaccins/add" id="btn-add-vaccin">
+        <mat-icon>add</mat-icon> Ajouter
+      </a>
+    </div>
+  </div>
+
+  <!-- Alert banner for imminent rappels -->
+  @if (vaccinService.vaccinsImminents().length > 0) {
+    <div class="alert-banner">
+      <mat-icon>notifications_active</mat-icon>
+      <span>
+        <strong>{{ vaccinService.vaccinsImminents().length }}</strong>
+        rappel(s) à venir dans les 30 jours ou dépassés !
+      </span>
+    </div>
+  }
+
+  <!-- Table -->
+  <div class="table-container mat-elevation-z4">
+    @if (vaccinService.vaccins().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">🐾</span>
+        <p>Aucun vaccin enregistré pour le moment.</p>
+        <a mat-raised-button color="primary" routerLink="/vaccins/add">Ajouter le premier</a>
+      </div>
+    } @else {
+      <table mat-table [dataSource]="filteredVaccins()" class="vaccins-table" aria-label="Liste des vaccinations">
+
+        <!-- Nom Animal -->
+        <ng-container matColumnDef="nomAnimal">
+          <th mat-header-cell *matHeaderCellDef>Animal</th>
+          <td mat-cell *matCellDef="let v">
+            <span class="animal-name">🐾 {{ v.nomAnimal }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Type vaccin -->
+        <ng-container matColumnDef="typeVaccin">
+          <th mat-header-cell *matHeaderCellDef>Vaccin</th>
+          <td mat-cell *matCellDef="let v">
+            <mat-chip class="type-chip">{{ v.typeVaccin }}</mat-chip>
+          </td>
+        </ng-container>
+
+        <!-- Date Administration -->
+        <ng-container matColumnDef="dateAdministration">
+          <th mat-header-cell *matHeaderCellDef>Administré le</th>
+          <td mat-cell *matCellDef="let v">{{ formatDate(v.dateAdministration) }}</td>
+        </ng-container>
+
+        <!-- Date Rappel -->
+        <ng-container matColumnDef="dateRappel">
+          <th mat-header-cell *matHeaderCellDef>Rappel prévu</th>
+          <td mat-cell *matCellDef="let v">
+            <span class="rappel-badge rappel-{{ getRappelStatus(v) }}">
+              @if (getRappelStatus(v) === 'depasse') { ⚠️ }
+              @if (getRappelStatus(v) === 'imminent') { 🔔 }
+              {{ formatDate(v.dateRappel) }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Vétérinaire -->
+        <ng-container matColumnDef="veterinaire">
+          <th mat-header-cell *matHeaderCellDef>Vétérinaire</th>
+          <td mat-cell *matCellDef="let v">Dr {{ v.veterinaire }}</td>
+        </ng-container>
+
+        <!-- Statut -->
+        <ng-container matColumnDef="statut">
+          <th mat-header-cell *matHeaderCellDef>Statut</th>
+          <td mat-cell *matCellDef="let v">
+            <span class="statut-badge statut-{{ v.statut }}">
+              {{ v.statut === 'actif' ? '✅ Actif' : '🏁 Terminé' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let v">
+            <div class="action-btns">
+              <button mat-icon-button
+                      [matTooltip]="v.statut === 'actif' ? 'Marquer terminé' : 'Réactiver'"
+                      (click)="toggleStatut(v)"
+                      [id]="'btn-toggle-' + v.id">
+                <mat-icon [class]="v.statut === 'actif' ? 'icon-done' : 'icon-undo'">
+                  {{ v.statut === 'actif' ? 'check_circle' : 'replay' }}
+                </mat-icon>
+              </button>
+              <button mat-icon-button color="warn"
+                      matTooltip="Supprimer"
+                      (click)="openDeleteDialog(v)"
+                      [id]="'btn-delete-' + v.id">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+      </table>
+    }
+  </div>
+</div>

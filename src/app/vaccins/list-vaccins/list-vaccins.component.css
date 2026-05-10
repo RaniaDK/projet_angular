@@ -1,0 +1,155 @@
+.list-page {
+  padding: 1.5rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Header */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.header-left h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.record-count {
+  font-size: 0.85rem;
+  color: rgba(0,0,0,0.5);
+  display: block;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  width: 260px;
+}
+
+/* Alert banner */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  border: 1px solid #ffb74d;
+  border-left: 4px solid #f57c00;
+  border-radius: 10px;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #e65100;
+  font-weight: 500;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Table */
+.table-container {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.vaccins-table {
+  width: 100%;
+}
+
+.table-row {
+  transition: background 0.2s;
+}
+
+.table-row:hover {
+  background: rgba(108, 99, 255, 0.05) !important;
+}
+
+.animal-name {
+  font-weight: 600;
+  color: #37474f;
+}
+
+/* Type chip */
+.type-chip {
+  background: linear-gradient(135deg, #e8eaf6, #c5cae9) !important;
+  color: #3949ab !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+}
+
+/* Rappel badge */
+.rappel-badge {
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.rappel-ok      { background: rgba(76,175,80,0.1); color: #388e3c; }
+.rappel-imminent { background: rgba(255,152,0,0.15); color: #e65100; }
+.rappel-depasse  { background: rgba(244,67,54,0.12); color: #c62828; }
+
+/* Statut badge */
+.statut-badge {
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+}
+
+.statut-actif   { background: rgba(76,175,80,0.12); color: #2e7d32; }
+.statut-termine { background: rgba(158,158,158,0.15); color: #616161; }
+
+/* Action buttons */
+.action-btns {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.icon-done { color: #43a047; }
+.icon-undo { color: #7e57c2; }
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  color: rgba(0,0,0,0.45);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .list-page { padding: 1rem; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .search-field { width: 100%; }
+  .vaccins-table { font-size: 0.82rem; }
+}

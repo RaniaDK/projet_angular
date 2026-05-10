@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="app-toolbar" *ngIf="!isLoginPage">
+  <div class="toolbar-left">
+    <span class="app-logo">🐾</span>
+    <span class="app-title">VacciPet</span>
+  </div>
+
+  <div class="toolbar-center">
+    <a mat-button routerLink="/vaccins" routerLinkActive="active-link" id="nav-list">
+      <mat-icon>list_alt</mat-icon> Vaccinations
+    </a>
+    <a mat-button routerLink="/vaccins/add" routerLinkActive="active-link" id="nav-add">
+      <mat-icon>add_circle_outline</mat-icon> Nouveau
+    </a>
+  </div>
+
+  <div class="toolbar-right">
+    <button mat-icon-button matTooltip="Se déconnecter"
+            (click)="logout()" id="btn-logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

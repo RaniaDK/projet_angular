@@ -1,0 +1,96 @@
+<div class="add-page">
+  <div class="form-card mat-elevation-z6">
+
+    <div class="form-header">
+      <div class="form-icon">💉</div>
+      <h2>Nouveau vaccin</h2>
+      <p class="form-subtitle">Enregistrez une nouvelle vaccination animale</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="vaccin-form">
+
+      <!-- Nom de l'animal -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nom de l'animal *</mat-label>
+        <mat-icon matPrefix>pets</mat-icon>
+        <input matInput formControlName="nomAnimal" id="input-nom-animal"
+               placeholder="Ex: Rex, Luna, Minou…"/>
+        <mat-error *ngIf="form.get('nomAnimal')?.hasError('required')">Le nom de l'animal est requis</mat-error>
+        <mat-error *ngIf="form.get('nomAnimal')?.hasError('minlength')">Minimum 2 caractères</mat-error>
+      </mat-form-field>
+
+      <!-- Type de vaccin -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Type de vaccin *</mat-label>
+        <mat-icon matPrefix>vaccines</mat-icon>
+        <mat-select formControlName="typeVaccin" id="select-type-vaccin">
+          @for (type of typeVaccins; track type) {
+            <mat-option [value]="type">{{ type }}</mat-option>
+          }
+        </mat-select>
+        <mat-error *ngIf="form.get('typeVaccin')?.hasError('required')">Le type de vaccin est requis</mat-error>
+      </mat-form-field>
+
+      <!-- Dates (row) -->
+      <div class="date-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Date d'administration *</mat-label>
+          <mat-icon matPrefix>event</mat-icon>
+          <input matInput [matDatepicker]="pickerAdmin" formControlName="dateAdministration"
+                 id="input-date-admin" [max]="today" readonly/>
+          <mat-datepicker-toggle matIconSuffix [for]="pickerAdmin"></mat-datepicker-toggle>
+          <mat-datepicker #pickerAdmin></mat-datepicker>
+          <mat-error *ngIf="form.get('dateAdministration')?.hasError('required')">Date requise</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Date de rappel *</mat-label>
+          <mat-icon matPrefix>event_repeat</mat-icon>
+          <input matInput [matDatepicker]="pickerRappel" formControlName="dateRappel"
+                 id="input-date-rappel" readonly/>
+          <mat-datepicker-toggle matIconSuffix [for]="pickerRappel"></mat-datepicker-toggle>
+          <mat-datepicker #pickerRappel></mat-datepicker>
+          <mat-error *ngIf="form.get('dateRappel')?.hasError('required')">Date requise</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Cross-field validation error -->
+      @if (form.hasError('rappelBeforeAdmin') && form.get('dateRappel')?.touched) {
+        <div class="cross-error">
+          <mat-icon>error_outline</mat-icon>
+          La date de rappel doit être postérieure à la date d'administration.
+        </div>
+      }
+
+      <!-- Vétérinaire -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Vétérinaire *</mat-label>
+        <mat-icon matPrefix>local_hospital</mat-icon>
+        <input matInput formControlName="veterinaire" id="input-veterinaire"
+               placeholder="Nom du vétérinaire"/>
+        <mat-error *ngIf="form.get('veterinaire')?.hasError('required')">Le vétérinaire est requis</mat-error>
+        <mat-error *ngIf="form.get('veterinaire')?.hasError('minlength')">Minimum 2 caractères</mat-error>
+      </mat-form-field>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button mat-stroked-button type="button" id="btn-cancel" (click)="onCancel()">
+          <mat-icon>arrow_back</mat-icon> Annuler
+        </button>
+        <button mat-raised-button color="primary" type="submit" id="btn-submit"
+                [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Enregistrement…</span>
+          } @else {
+            <ng-container>
+              <mat-icon>save</mat-icon>
+              <span>Enregistrer</span>
+            </ng-container>
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="paw-icon">🐾</div>
+      <h1>Carnet de Vaccination</h1>
+      <p class="subtitle">Connectez-vous pour gérer les vaccinations</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Adresse email</mat-label>
+        <input matInput type="email" formControlName="email"
+               placeholder="veterinaire@exemple.fr" id="login-email"/>
+        <mat-icon matPrefix>email</mat-icon>
+        <mat-error *ngIf="form.get('email')?.hasError('required')">L'email est requis</mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Format email invalide</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput [type]="hidePassword() ? 'password' : 'text'"
+               formControlName="password" id="login-password"/>
+        <mat-icon matPrefix>lock</mat-icon>
+        <button mat-icon-button matSuffix type="button"
+                (click)="hidePassword.set(!hidePassword())"
+                [attr.aria-label]="hidePassword() ? 'Afficher' : 'Masquer'">
+          <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="form.get('password')?.hasError('required')">Le mot de passe est requis</mat-error>
+        <mat-error *ngIf="form.get('password')?.hasError('minlength')">Minimum 6 caractères</mat-error>
+      </mat-form-field>
+
+      @if (errorMsg()) {
+        <div class="error-banner">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMsg() }}</span>
+        </div>
+      }
+
+      <button mat-raised-button color="primary" type="submit"
+              class="login-btn" id="login-submit"
+              [disabled]="form.invalid || loading()">
+        @if (loading()) {
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>Connexion...</span>
+        } @else {
+          <ng-container>
+            <mat-icon>login</mat-icon>
+            <span>Se connecter</span>
+          </ng-container>
+        }
+      </button>
+    </form>
+  </div>
+</div>

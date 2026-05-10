@@ -1,0 +1,75 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem !important;
+  height: 64px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-logo {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 0 8px rgba(100, 180, 255, 0.6));
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.toolbar-center {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.toolbar-center a {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 14px;
+}
+
+.toolbar-center a:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.toolbar-center a.active-link {
+  color: #fff !important;
+  background: rgba(108, 99, 255, 0.35) !important;
+}
+
+.toolbar-right button {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: color 0.2s;
+}
+
+.toolbar-right button:hover {
+  color: #ff6b6b !important;
+}
+
+.app-content {
+  min-height: calc(100vh - 64px);
+  background: var(--color-bg);
+}
+
+@media (max-width: 600px) {
+  .toolbar-center a span { display: none; }
+  .app-title { font-size: 1rem; }
+}

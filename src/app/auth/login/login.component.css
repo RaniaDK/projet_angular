@@ -1,0 +1,117 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 1rem;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.paw-icon {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 20px rgba(100, 200, 255, 0.5));
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+.login-header h1 {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Material field overrides for dark glass */
+.login-card ::ng-deep .mat-mdc-form-field-focus-overlay,
+.login-card ::ng-deep .mat-mdc-text-field-wrapper {
+  background: rgba(255,255,255,0.06) !important;
+  border-radius: 10px;
+}
+
+.login-card ::ng-deep .mdc-floating-label,
+.login-card ::ng-deep .mat-mdc-floating-label { color: rgba(255,255,255,0.7) !important; }
+.login-card ::ng-deep .mdc-text-field--outlined .mdc-notched-outline__leading,
+.login-card ::ng-deep .mdc-text-field--outlined .mdc-notched-outline__notch,
+.login-card ::ng-deep .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(255,255,255,0.2) !important;
+}
+.login-card ::ng-deep input.mat-mdc-input-element { color: #fff !important; }
+.login-card ::ng-deep .mat-icon { color: rgba(255,255,255,0.6) !important; }
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(244, 67, 54, 0.15);
+  border: 1px solid rgba(244, 67, 54, 0.4);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: #ff7961;
+  font-size: 0.88rem;
+}
+
+.login-btn {
+  height: 50px;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, #6c63ff, #3f51b5) !important;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.login-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.login-btn:disabled { opacity: 0.6; }
